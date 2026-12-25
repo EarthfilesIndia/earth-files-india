@@ -306,6 +306,155 @@
                 </div>
             </div>
         </section>
+<!-- Support & Suggestion Box Section -->
+<section id="support" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+    <!-- Left: Support Independent Environmental Research -->
+    <div class="lg:col-span-6 rounded-2xl bg-white border border-forest/15 p-6 sm:p-8 shadow-sm">
+      <div class="inline-flex items-center px-3 py-1 rounded-full bg-forest/10 text-forest text-xs font-semibold uppercase tracking-wider mb-4">
+        Support the Archive
+      </div>
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-forest leading-tight mb-3">
+        Support Independent Environmental Research
+      </h2>
+      <p class="text-sm sm:text-base text-charcoal/85 leading-relaxed mb-4">
+        Independent environmental documentation requires field visits, GIS mapping, public-record research and expert collaboration.
+      </p>
+      <p class="text-sm sm:text-base text-charcoal/85 leading-relaxed mb-6">
+        Your support can help us document environmental changes and make verified information accessible to the public.
+      </p>
+
+      <div class="border-t border-forest/15 pt-5">
+        <h3 class="font-display text-sm font-bold uppercase tracking-wider text-forest mb-3">
+          How resources will be used
+        </h3>
+        <ul class="space-y-2.5 text-sm text-charcoal/90">
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-2 w-2 rounded-full bg-forest shrink-0"></span>
+            <span>Field documentation</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-2 w-2 rounded-full bg-forest shrink-0"></span>
+            <span>GIS mapping and research</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-2 w-2 rounded-full bg-forest shrink-0"></span>
+            <span>Public-record collection</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-2 w-2 rounded-full bg-forest shrink-0"></span>
+            <span>Environmental reports and publications</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-forest/10 flex flex-wrap gap-3">
+        <a href="mailto:earthfilesindia@yahoo.com?subject=Support%20Earth%20Files%20India"
+           class="px-5 py-2.5 rounded-full bg-forest text-cream text-sm font-semibold hover:opacity-95 transition">
+          Collaborate / Support via Email
+        </a>
+        <a href="#suggestions"
+           class="px-5 py-2.5 rounded-full border border-forest text-forest text-sm font-semibold hover:bg-forest/5 transition">
+          Share a Lead
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: Suggestion Box -->
+    <div id="suggestions" class="lg:col-span-6 rounded-2xl bg-[#F7F5EE] border border-forest/20 p-6 sm:p-8 shadow-sm">
+      <div class="inline-flex items-center px-3 py-1 rounded-full bg-forest text-cream text-xs font-semibold uppercase tracking-wider mb-4">
+        Public Desk
+      </div>
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-forest leading-tight mb-2">
+        Suggestion Box
+      </h2>
+      <p class="text-sm text-charcoal/80 mb-6">
+        Suggest an environmental topic, share a public record, or send feedback on our dossiers.
+      </p>
+
+      <form id="suggestionForm"
+            action="mailto:earthfilesindia@yahoo.com"
+            method="POST"
+            enctype="text/plain"
+            class="space-y-4">
+        <div>
+          <label for="sName" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1.5">
+            Name (Optional)
+          </label>
+          <input id="sName" name="Name" type="text" placeholder="Your name or organization"
+                 class="w-full rounded-xl bg-white border border-forest/20 px-4 py-2.5 text-sm text-charcoal focus:outline-none focus:border-forest">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="sEmail" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1.5">
+              Email (Optional)
+            </label>
+            <input id="sEmail" name="Email" type="email" placeholder="you@example.com"
+                   class="w-full rounded-xl bg-white border border-forest/20 px-4 py-2.5 text-sm text-charcoal focus:outline-none focus:border-forest">
+          </div>
+          <div>
+            <label for="sTopic" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1.5">
+              Category
+            </label>
+            <select id="sTopic" name="Category"
+                    class="w-full rounded-xl bg-white border border-forest/20 px-4 py-2.5 text-sm text-charcoal focus:outline-none focus:border-forest">
+              <option value="Story / Investigation Lead">Story / Investigation Lead</option>
+              <option value="Forest &amp; Biodiversity">Forest &amp; Biodiversity</option>
+              <option value="Rivers &amp; Floodplains">Rivers &amp; Floodplains</option>
+              <option value="Public Record / Correction">Public Record / Correction</option>
+              <option value="General Feedback">General Feedback</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="sMessage" class="block text-xs font-semibold uppercase tracking-wider text-forest mb-1.5">
+            Suggestion or Document Link *
+          </label>
+          <textarea id="sMessage" name="Message" rows="4" required
+                    placeholder="Share location, context, official reference, or your suggestion..."
+                    class="w-full rounded-xl bg-white border border-forest/20 px-4 py-2.5 text-sm text-charcoal focus:outline-none focus:border-forest"></textarea>
+        </div>
+
+        <button type="submit"
+                class="w-full sm:w-auto px-6 py-3 rounded-xl bg-forest text-cream text-sm font-semibold hover:opacity-95 transition">
+          Submit Suggestion
+        </button>
+
+        <p id="suggestionStatus" class="text-sm text-forest font-medium hidden"></p>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  (function () {
+    const form = document.getElementById('suggestionForm');
+    const status = document.getElementById('suggestionStatus');
+    if (!form || !status) return;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('sName').value.trim();
+      const email = document.getElementById('sEmail').value.trim();
+      const category = document.getElementById('sTopic').value;
+      const message = document.getElementById('sMessage').value.trim();
+      const subject = encodeURIComponent('Earth Files India Suggestion - ' + category);
+      const body = encodeURIComponent(
+        'Category: ' + category + '\n' +
+        'Name: ' + (name || 'Anonymous') + '\n' +
+        'Email: ' + (email || 'Not provided') + '\n\n' +
+        message
+      );
+      window.location.href = 'mailto:earthfilesindia@yahoo.com?subject=' + subject + '&body=' + body;
+      status.textContent = 'Opening your email app with your suggestion...';
+      status.classList.remove('hidden');
+    });
+  })();
+</script>
 
     </main>
 
