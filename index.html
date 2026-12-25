@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Earth Files India — Investigative Environmental Journalism & Dossiers</title>
+    <title>Earth Files India — Independent Environmental Archive</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & Merriweather -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
     <script>
         tailwind.config = {
             theme: {
@@ -20,13 +20,14 @@
                         'cream-dark': '#EFECE1',
                         forest: '#1F4A36',
                         'forest-dark': '#163627',
-                        sage: '#4F795E',
+                        sage: '#4E6E5D',
                         'sage-light': '#E4ECE6',
                         charcoal: '#1F2421',
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
                         display: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
                     }
                 }
             }
@@ -38,18 +39,10 @@
             color: #1F2421;
             -webkit-font-smoothing: antialiased;
         }
-        /* Subtle editorial paper grain */
+        /* Subtle editorial paper texture */
         .paper-bg {
-            background-image: radial-gradient(rgba(31, 74, 54, 0.04) 1px, transparent 0);
+            background-image: radial-gradient(rgba(31, 74, 54, 0.045) 1px, transparent 0);
             background-size: 24px 24px;
-        }
-        /* Hide scrollbar on horizontal reels strip */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
         }
         /* Smooth modal animation */
         @keyframes fadeInUp {
@@ -57,42 +50,46 @@
             to { opacity: 1; transform: translateY(0); }
         }
         .animate-fade-in-up {
-            animation: fadeInUp 0.3s ease-out forwards;
+            animation: fadeInUp 0.28s ease-out forwards;
         }
     </style>
 </head>
 <body class="paper-bg min-h-screen flex flex-col">
 
-    <!-- Sticky Top Header -->
+    <!-- 1. Sticky Top Header -->
     <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-forest/15">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <!-- Logo & Wordmark -->
                 <a href="#home" class="flex items-center gap-3 group">
-                    <!-- Circular SVG Leaf/Globe Badge -->
-                    <div class="w-11 h-11 rounded-xl bg-cream border-2 border-forest flex items-center justify-center shadow-sm group-hover overflow-hidden">
-            <img src="./assets/logo.png" alt="Earth Files India" class="w-full h-full object-contain">
-          </div>
+                    <div class="w-11 h-11 rounded-xl bg-cream border-2 border-forest flex items-center justify-center shadow-sm overflow-hidden p-0.5 shrink-0">
+                        <img
+                            src="./assets/logo.png"
+                            alt="Earth Files India"
+                            class="w-full h-full object-contain"
+                            onerror="this.onerror=null; this.src='https://placehold.co/88x88/F7F5EE/1F4A36?text=EFI';"
+                        >
+                    </div>
                     <div class="flex flex-col">
                         <span class="font-display font-extrabold text-xl leading-none text-forest tracking-tight">Earth Files India</span>
-                        <span class="text-[11px] font-medium text-sage tracking-wider uppercase mt-0.5">Independent Environmental Archive</span>
+                        <span class="text-[10px] sm:text-[11px] font-semibold text-sage tracking-wider uppercase mt-0.5">Independent Environmental Archive</span>
                     </div>
                 </a>
 
                 <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center gap-8">
+                <nav class="hidden md:flex items-center gap-7">
                     <a href="#home" class="text-sm font-semibold text-forest hover:text-sage transition-colors">Home</a>
                     <a href="#investigations" class="text-sm font-semibold text-charcoal hover:text-forest transition-colors">Investigations</a>
-                    <a href="#investigations" onclick="filterArticles('Climate Explainers')" class="text-sm font-semibold text-charcoal hover:text-forest transition-colors">Blogs</a>
+                    <a href="#blogs" onclick="filterArticles('Climate & Energy')" class="text-sm font-semibold text-charcoal hover:text-forest transition-colors">Blogs</a>
                     <a href="#reels" class="text-sm font-semibold text-charcoal hover:text-forest transition-colors">Reels</a>
                     <a href="#about" class="text-sm font-semibold text-charcoal hover:text-forest transition-colors">About</a>
-                    <a href="#contact" class="px-4 py-2 rounded-full bg-forest text-cream text-sm font-semibold hover:bg-forest-dark transition-colors shadow-sm">
+                    <a href="mailto:earthfilesindia@yahoo.com" class="px-4 py-2.5 rounded-full bg-forest text-cream text-sm font-semibold hover:bg-forest-dark transition-colors shadow-sm">
                         Submit a Tip
                     </a>
                 </nav>
 
                 <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-forest hover:bg-sage-light transition-colors">
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg text-forest hover:bg-sage-light transition-colors">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
@@ -101,19 +98,22 @@
         </div>
 
         <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-cream border-t border-forest/15 px-4 py-4 space-y-3 shadow-lg">
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-t border-forest/15 px-4 py-4 space-y-2 shadow-lg">
             <a href="#home" class="block py-2 text-base font-semibold text-forest">Home</a>
-            <a href="#investigations" class="block py-2 text-base font-semibold text-charcoal">Investigations & Blogs</a>
-            <a href="#reels" class="block py-2 text-base font-semibold text-charcoal">Reels & Visuals</a>
-            <a href="#about" class="block py-2 text-base font-semibold text-charcoal">About & Standards</a>
-            <a href="#contact" class="inline-block mt-2 px-5 py-2.5 rounded-full bg-forest text-cream text-sm font-semibold">Submit a Tip</a>
+            <a href="#investigations" class="block py-2 text-base font-semibold text-charcoal">Investigations</a>
+            <a href="#blogs" onclick="filterArticles('Climate & Energy')" class="block py-2 text-base font-semibold text-charcoal">Blogs</a>
+            <a href="#reels" class="block py-2 text-base font-semibold text-charcoal">Reels</a>
+            <a href="#about" class="block py-2 text-base font-semibold text-charcoal">About</a>
+            <a href="mailto:earthfilesindia@yahoo.com" class="inline-block mt-2 px-5 py-2.5 rounded-full bg-forest text-cream text-sm font-semibold">
+                Submit a Tip
+            </a>
         </div>
     </header>
 
     <!-- Main Content -->
     <main class="flex-grow">
 
-        <!-- 1. Hero / Featured Investigation Section -->
+        <!-- 2. Hero Section -->
         <section id="home" class="pt-12 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                 <!-- Left Editorial Column -->
@@ -135,8 +135,8 @@
                     <!-- Signature Thin Dark Green Divider -->
                     <div class="w-40 h-0.5 bg-forest"></div>
 
-                    <p class="text-lg sm:text-xl text-charcoal font-medium leading-relaxed max-w-2xl">
-                        Investigations, environmental explainers, and public-record dossiers on forests, rivers, urban planning, and climate infrastructure—grounded in court filings, official enumerations, and verifiable data.
+                    <p class="text-lg sm:text-xl text-charcoal font-medium leading-relaxed max-w-2xl font-serif">
+                        Public-record dossiers on forests, rivers, urban planning, and climate infrastructure—grounded in court filings, official enumerations, and verifiable data.
                     </p>
 
                     <div class="pt-2 flex flex-wrap items-center gap-4">
@@ -152,13 +152,13 @@
                     </div>
                 </div>
 
-                <!-- Right Featured Visual Card -->
+                <!-- Right Featured Dossier Card -->
                 <div class="lg:col-span-5">
                     <div class="bg-white rounded-2xl border-2 border-forest/20 shadow-xl overflow-hidden cursor-pointer group" onclick="openArticle('raika-files')">
                         <!-- Card Top Banner -->
                         <div class="bg-forest px-5 py-3 flex items-center justify-between text-cream">
                             <span class="text-xs font-bold tracking-widest uppercase">Featured Dossier</span>
-                            <span class="text-xs font-medium bg-cream/20 px-2.5 py-0.5 rounded-full">Jammu, J&K</span>
+                            <span class="text-xs font-medium bg-cream/20 px-2.5 py-0.5 rounded-full">Jammu, J&amp;K</span>
                         </div>
 
                         <!-- Framed Editorial Graphic Area -->
@@ -168,12 +168,12 @@
                                 <path d="M20,80 C20,30 60,10 90,10 C90,50 60,80 20,80 Z"/>
                             </svg>
 
-                            <span class="inline-block text-xs font-bold text-sage uppercase tracking-wider mb-1">Forest & Judiciary</span>
+                            <span class="inline-block text-xs font-bold text-sage uppercase tracking-wider mb-1">Forest &amp; Judiciary</span>
                             <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-forest leading-tight group-hover:underline decoration-2 underline-offset-4">
                                 THE RAIKA FILES
                             </h2>
                             <p class="text-sm text-charcoal/90 mt-2 font-medium">
-                                Raika–Narwal forest diversion & the proposed High Court complex in Jammu.
+                                Raika–Narwal forest diversion &amp; the proposed High Court complex in Jammu.
                             </p>
 
                             <!-- Key Numbers Strip -->
@@ -211,13 +211,13 @@
             <div class="h-px bg-forest/20 w-full"></div>
         </div>
 
-        <!-- 2. Filterable Investigations & Environment Blogs Grid -->
+        <!-- 3. Investigations & Blogs Section -->
         <section id="investigations" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div id="blogs" class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 scroll-mt-24">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-sage">Archive & Blog</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-sage">Archive &amp; Blogs</span>
                     <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest mt-1">
-                        Investigations & Reports
+                        Investigations &amp; Reports
                     </h2>
                     <div class="w-24 h-0.5 bg-forest mt-3"></div>
                 </div>
@@ -227,17 +227,17 @@
                     <button onclick="filterArticles('All')" data-filter="All" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest text-cream transition-all">
                         All
                     </button>
-                    <button onclick="filterArticles('Investigations')" data-filter="Investigations" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-dark text-forest hover:bg-sage-light border border-forest/15 transition-all">
-                        Investigations
+                    <button onclick="filterArticles('Forest & Judiciary')" data-filter="Forest & Judiciary" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-dark text-forest hover:bg-sage-light border border-forest/15 transition-all">
+                        Forest &amp; Judiciary
                     </button>
-                    <button onclick="filterArticles('Rivers & Forests')" data-filter="Rivers & Forests" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-dark text-forest hover:bg-sage-light border border-forest/15 transition-all">
-                        Rivers & Forests
+                    <button onclick="filterArticles('Rivers & Floodplains')" data-filter="Rivers & Floodplains" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-dark text-forest hover:bg-sage-light border border-forest/15 transition-all">
+                        Rivers &amp; Floodplains
                     </button>
-                    <button onclick="filterArticles('Urban & Infrastructure')" data-filter="Urban & Infrastructure" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-dark text-forest hover:bg-sage-light border border-forest/15 transition-all">
-                        Urban & Infrastructure
+                    <button onclick="filterArticles('Urban Planning')" data-filter="Urban Planning" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-dark text-forest hover:bg-sage-light border border-forest/15 transition-all">
+                        Urban Planning
                     </button>
-                    <button onclick="filterArticles('Climate Explainers')" data-filter="Climate Explainers" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-dark text-forest hover:bg-sage-light border border-forest/15 transition-all">
-                        Climate Explainers
+                    <button onclick="filterArticles('Climate & Energy')" data-filter="Climate & Energy" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-dark text-forest hover:bg-sage-light border border-forest/15 transition-all">
+                        Climate &amp; Energy
                     </button>
                 </div>
             </div>
@@ -248,87 +248,29 @@
             </div>
         </section>
 
-        <!-- 3. Reels & Visual Stories Strip -->
-        <section id="reels" class="py-16 bg-cream-dark/70 border-y border-forest/15">
+        <!-- 4. Reels & Visual Stories Section -->
+        <section id="reels" class="py-16 sm:py-20 bg-cream-dark/70 border-y border-forest/15 scroll-mt-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex items-end justify-between mb-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-sage">Short-Form Documentaries</span>
-                        <h2 class="font-display font-extrabold text-3xl text-forest mt-1">Reels & Visual Stories</h2>
-                        <div class="w-20 h-0.5 bg-forest mt-2.5"></div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-sage">Instagram Series</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest mt-1">Reels &amp; Visual Stories</h2>
+                        <div class="w-24 h-0.5 bg-forest mt-3"></div>
                     </div>
-                    <a href="#contact" class="hidden sm:inline-flex text-sm font-semibold text-forest hover:text-sage items-center gap-1">
-                        Follow on Instagram →
+                    <a href="https://www.instagram.com/earthfiles_india/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-forest text-cream text-xs sm:text-sm font-semibold hover:bg-forest-dark transition-colors shadow-sm w-fit">
+                        Follow @Earthfiles_india →
                     </a>
                 </div>
 
-                <!-- Vertical 9:16 Preview Cards -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
-                    <!-- Reel 1 -->
-                    <div onclick="openArticle('raika-files')" class="group relative aspect-[9/14] rounded-2xl bg-forest overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-all">
-                        <div class="absolute inset-0 bg-gradient-to-t from-forest-dark via-forest/40 to-transparent"></div>
-                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-cream/90 text-forest text-[10px] font-bold uppercase tracking-wider">Reel 01</div>
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="w-12 h-12 rounded-full bg-cream/90 text-forest flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                                <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                        </div>
-                        <div class="absolute bottom-4 left-4 right-4 text-cream">
-                            <h3 class="font-display font-bold text-base leading-snug">38,006 Trees: Inside the Raika Enumeration</h3>
-                            <p class="text-xs text-cream/80 mt-1">Jammu • 1:42 min</p>
-                        </div>
-                    </div>
-
-                    <!-- Reel 2 -->
-                    <div onclick="openArticle('janipur-traffic')" class="group relative aspect-[9/14] rounded-2xl bg-[#265640] overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-all">
-                        <div class="absolute inset-0 bg-gradient-to-t from-forest-dark via-forest/30 to-transparent"></div>
-                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-cream/90 text-forest text-[10px] font-bold uppercase tracking-wider">Reel 02</div>
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="w-12 h-12 rounded-full bg-cream/90 text-forest flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                                <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                        </div>
-                        <div class="absolute bottom-4 left-4 right-4 text-cream">
-                            <h3 class="font-display font-bold text-base leading-snug">Janipur Traffic: Where Are the Feasibility Studies?</h3>
-                            <p class="text-xs text-cream/80 mt-1">Urban Planning • 1:15 min</p>
-                        </div>
-                    </div>
-
-                    <!-- Reel 3 -->
-                    <div onclick="openArticle('tawi-riverfront')" class="group relative aspect-[9/14] rounded-2xl bg-[#2D6249] overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-all">
-                        <div class="absolute inset-0 bg-gradient-to-t from-forest-dark via-forest/30 to-transparent"></div>
-                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-cream/90 text-forest text-[10px] font-bold uppercase tracking-wider">Reel 03</div>
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="w-12 h-12 rounded-full bg-cream/90 text-forest flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                                <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                        </div>
-                        <div class="absolute bottom-4 left-4 right-4 text-cream">
-                            <h3 class="font-display font-bold text-base leading-snug">Tawi Riverfront: Flood Risk vs Aesthetics</h3>
-                            <p class="text-xs text-cream/80 mt-1">TARANG • 2:05 min</p>
-                        </div>
-                    </div>
-
-                    <!-- Reel 4 -->
-                    <div onclick="openArticle('ai-data-centres')" class="group relative aspect-[9/14] rounded-2xl bg-[#386E54] overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-all">
-                        <div class="absolute inset-0 bg-gradient-to-t from-forest-dark via-forest/30 to-transparent"></div>
-                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-cream/90 text-forest text-[10px] font-bold uppercase tracking-wider">Reel 04</div>
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="w-12 h-12 rounded-full bg-cream/90 text-forest flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                                <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                        </div>
-                        <div class="absolute bottom-4 left-4 right-4 text-cream">
-                            <h3 class="font-display font-bold text-base leading-snug">How Much Water Does an AI Data Centre Use?</h3>
-                            <p class="text-xs text-cream/80 mt-1">Explainer • 1:30 min</p>
-                        </div>
-                    </div>
+                <!-- 8 Instagram Reel Cards Grid (Populated via JS) -->
+                <div id="reels-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Reel cards inserted dynamically -->
                 </div>
             </div>
         </section>
 
-        <!-- 4. About & Editorial Standards Section -->
-        <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <!-- 5. About & Editorial Standards Section -->
+        <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                 <div class="lg:col-span-5">
                     <span class="text-xs font-bold uppercase tracking-widest text-sage">Our Methodology</span>
@@ -336,8 +278,8 @@
                         Primary sources over sensationalism.
                     </h2>
                     <div class="w-28 h-0.5 bg-forest mt-4 mb-6"></div>
-                    <p class="text-charcoal/90 leading-relaxed text-base sm:text-lg">
-                        <strong>Earth Files India</strong> is an independent environmental documentation project. We break down complex land-use, forest diversion, riverfront engineering, and urban infrastructure decisions into clear, verifiable briefings.
+                    <p class="text-charcoal/90 leading-relaxed text-base sm:text-lg font-serif">
+                        <strong>Earth Files India</strong> is an independent environmental archive. We examine land-use changes, forest diversions, riverfront engineering, and urban infrastructure decisions using verifiable public records—without fear or sensationalism.
                     </p>
                 </div>
 
@@ -346,9 +288,9 @@
                         <div class="w-10 h-10 rounded-full bg-sage-light text-forest flex items-center justify-center mb-4">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                         </div>
-                        <h3 class="font-display font-bold text-lg text-forest">Official Records</h3>
+                        <h3 class="font-display font-bold text-lg text-forest">Primary-Source Verification</h3>
                         <p class="text-sm text-charcoal/80 mt-2 leading-relaxed">
-                            Every dossier cites original PILs, High Court/NGT filings, Forest Department enumerations, and DPR summaries wherever publicly available.
+                            Every dossier relies on court filings, PILs, Forest Department enumerations, WII biodiversity assessments, and DPR summaries wherever publicly available.
                         </p>
                     </div>
 
@@ -356,29 +298,9 @@
                         <div class="w-10 h-10 rounded-full bg-sage-light text-forest flex items-center justify-center mb-4">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         </div>
-                        <h3 class="font-display font-bold text-lg text-forest">Clear Status Labels</h3>
+                        <h3 class="font-display font-bold text-lg text-forest">Non-Sensationalized Reporting</h3>
                         <p class="text-sm text-charcoal/80 mt-2 leading-relaxed">
-                            We distinguish between approved projects, active investigations, and unconfirmed proposals using explicit status badges.
-                        </p>
-                    </div>
-
-                    <div class="bg-white p-6 rounded-2xl border border-forest/15 shadow-sm">
-                        <div class="w-10 h-10 rounded-full bg-sage-light text-forest flex items-center justify-center mb-4">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
-                        </div>
-                        <h3 class="font-display font-bold text-lg text-forest">Ecological & Urban Context</h3>
-                        <p class="text-sm text-charcoal/80 mt-2 leading-relaxed">
-                            Beyond tree counts, we examine hydrology, biodiversity corridors, floodplains, and civic planning alternatives.
-                        </p>
-                    </div>
-
-                    <div class="bg-white p-6 rounded-2xl border border-forest/15 shadow-sm">
-                        <div class="w-10 h-10 rounded-full bg-sage-light text-forest flex items-center justify-center mb-4">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                        </div>
-                        <h3 class="font-display font-bold text-lg text-forest">Corrections & Updates</h3>
-                        <p class="text-sm text-charcoal/80 mt-2 leading-relaxed">
-                            Reports are living documents. When new government orders or court rulings emerge, our dossiers are updated accordingly.
+                            We distinguish between documented facts, ongoing judicial reviews, and unconfirmed proposals using explicit status badges—never clickbait.
                         </p>
                     </div>
                 </div>
@@ -387,9 +309,8 @@
 
     </main>
 
-    <!-- 5. Signature Torn-Edge Deep Forest Green Footer -->
-    <div id="contact" class="w-full overflow-hidden leading-none mt-8">
-        <!-- SVG Torn Paper Top Edge matching the brand slide -->
+    <!-- 6. Signature Torn-Edge Deep Forest Green Footer -->
+    <div id="contact" class="w-full overflow-hidden leading-none mt-4">
         <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-10 sm:h-14 block" preserveAspectRatio="none">
             <path d="M0,45 L35,38 L78,48 L125,30 L170,40 L215,24 L270,38 L320,28 L375,44 L430,22 L490,35 L545,25 L605,40 L670,26 L730,38 L790,18 L850,34 L910,28 L975,42 L1040,24 L1100,36 L1160,22 L1225,38 L1285,26 L1345,40 L1400,28 L1440,35 L1440,60 L0,60 Z" fill="#1F4A36"/>
         </svg>
@@ -399,52 +320,67 @@
         <div class="max-w-7xl mx-auto">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-cream/20">
                 <!-- Brand Info -->
-                <div class="md:col-span-5 space-y-4">
+                <div class="md:col-span-4 space-y-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-xl bg-cream p-1.5 flex items-center justify-center">
-                            <svg viewBox="0 0 48 48" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="24" cy="24" r="19" stroke="#1F4A36" stroke-width="2.5" fill="#E4ECE6"/>
-                                <path d="M11 26C15 19 22 15 33 14C32 24 27 31 19 33C15 34 12 31 11 26Z" fill="#1F4A36"/>
-                                <path d="M12 31C18 26 24 22 32 15" stroke="#F7F5EE" stroke-width="1.8" stroke-linecap="round"/>
-                            </svg>
+                        <div class="w-12 h-12 rounded-xl bg-cream p-1 flex items-center justify-center overflow-hidden shrink-0">
+                            <img
+                                src="./assets/logo.png"
+                                alt="Earth Files India"
+                                class="w-full h-full object-contain"
+                                onerror="this.onerror=null; this.src='https://placehold.co/96x96/F7F5EE/1F4A36?text=EFI';"
+                            >
                         </div>
-                        <span class="font-display font-extrabold text-2xl tracking-tight">Earth Files India</span>
+                        <div>
+                            <span class="font-display font-extrabold text-2xl tracking-tight block leading-none">Earth Files India</span>
+                            <span class="text-[10px] uppercase tracking-widest text-cream/70 font-semibold">Independent Environmental Archive</span>
+                        </div>
                     </div>
                     <p class="text-sm text-cream/80 max-w-sm leading-relaxed">
-                        Independent environmental journalism, public-record dossiers, and ecological explainers. Documenting India's forests, rivers, and urban futures.
+                        Documenting India's forests, rivers, urban planning, and climate futures through primary records and open environmental literacy.
                     </p>
                 </div>
 
-                <!-- Navigation -->
+                <!-- Explore Links -->
                 <div class="md:col-span-3 space-y-3">
-                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-cream/60">Explore</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="#home" class="hover:underline">Home</a></li>
-                        <li><a href="#investigations" class="hover:underline">Investigations & Dossiers</a></li>
-                        <li><a href="#reels" class="hover:underline">Reels & Visuals</a></li>
-                        <li><a href="#about" class="hover:underline">Editorial Standards</a></li>
+                    <h4 class="font-display font-bold text-xs uppercase tracking-widest text-cream/60">Explore</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:underline text-cream/90">Home</a></li>
+                        <li><a href="#investigations" class="hover:underline text-cream/90">Investigations &amp; Dossiers</a></li>
+                        <li><a href="#reels" class="hover:underline text-cream/90">Reels &amp; Visuals</a></li>
+                        <li><a href="#about" class="hover:underline text-cream/90">Editorial Standards</a></li>
                     </ul>
                 </div>
 
-                <!-- Tip-line / Contact -->
-                <div class="md:col-span-4 space-y-3">
-                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-cream/60">Tips & Collaborations</h4>
-                    <p class="text-sm text-cream/85">Have official documents, local environmental data, or story leads? Reach out to our desk.</p>
-                    <div class="inline-block px-4 py-2 rounded-lg bg-forest-dark border border-cream/25 text-sm font-mono">
-                        desk@earthfilesindia.example
+                <!-- Tips & Collaborations / Connect -->
+                <div class="md:col-span-5 space-y-3">
+                    <h4 class="font-display font-bold text-xs uppercase tracking-widest text-cream/60">Tips &amp; Collaborations</h4>
+                    <p class="text-sm text-cream/85">Have official documents, local environmental data, or story leads? Connect with our desk.</p>
+                    <div class="flex flex-col gap-2.5 pt-1">
+                        <a href="mailto:earthfilesindia@yahoo.com" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-forest-dark border border-cream/25 text-sm font-medium text-cream hover:bg-cream/15 transition-colors w-fit">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            earthfilesindia@yahoo.com
+                        </a>
+                        <a href="https://www.instagram.com/earthfiles_india/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-forest-dark border border-cream/25 text-sm font-medium text-cream hover:bg-cream/15 transition-colors w-fit">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke-width="2"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                            Instagram @Earthfiles_india
+                        </a>
+                        <a href="https://www.facebook.com/share/1AAU5AvhTG/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-forest-dark border border-cream/25 text-sm font-medium text-cream hover:bg-cream/15 transition-colors w-fit">
+                            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+                            Facebook: earth files Environment Jammu and India
+                        </a>
                     </div>
                 </div>
             </div>
 
             <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/70">
                 <p>© 2026 Earth Files India. All rights reserved.</p>
-                <p>Built with a focus on public records & open environmental literacy.</p>
+                <p>Built with a focus on public records &amp; open environmental literacy.</p>
             </div>
         </div>
     </footer>
 
     <!-- Full-Screen Article Reading Modal -->
-    <div id="article-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-forest-dark/70 backdrop-blur-sm p-3 sm:p-6">
+    <div id="article-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-forest-dark/75 backdrop-blur-sm p-3 sm:p-6">
         <div class="max-w-4xl mx-auto bg-cream rounded-2xl shadow-2xl border border-forest/20 overflow-hidden animate-fade-in-up my-4">
             <!-- Modal Top Bar -->
             <div class="sticky top-0 z-10 bg-cream/95 backdrop-blur border-b border-forest/15 px-6 py-4 flex items-center justify-between">
@@ -465,23 +401,23 @@
                 <div id="modal-status-badge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-forest text-cream text-xs font-semibold"></div>
                 <h2 id="modal-title" class="font-display font-extrabold text-3xl sm:text-4xl text-forest leading-tight"></h2>
                 <div class="w-28 h-0.5 bg-forest"></div>
-                <p id="modal-subtitle" class="text-lg font-medium text-charcoal/90 leading-relaxed"></p>
+                <p id="modal-subtitle" class="text-lg font-medium text-charcoal/90 leading-relaxed font-serif"></p>
 
                 <!-- Key Data Callouts -->
-                <div id="modal-stats" class="grid grid-cols-1 sm:grid-cols-3 gap-4 py-4"></div>
+                <div id="modal-stats" class="grid grid-cols-1 sm:grid-cols-3 gap-4 py-2"></div>
 
                 <!-- Full Content -->
                 <div id="modal-content" class="space-y-4 text-charcoal leading-relaxed text-base"></div>
 
-                <!-- Timeline -->
+                <!-- Timeline / Notes -->
                 <div class="pt-4">
-                    <h3 class="font-display font-bold text-xl text-forest mb-3">Key Timeline</h3>
+                    <h3 class="font-display font-bold text-xl text-forest mb-3">Timeline &amp; Notes</h3>
                     <div id="modal-timeline" class="space-y-3 border-l-2 border-forest pl-5"></div>
                 </div>
 
                 <!-- Primary Sources Box -->
                 <div class="bg-sage-light border border-forest/20 rounded-xl p-5 mt-6">
-                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-forest mb-2">Primary Sources & Records Referenced</h4>
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-forest mb-2">Primary Sources &amp; Records Referenced</h4>
                     <ul id="modal-sources" class="list-disc list-inside space-y-1 text-sm text-charcoal/90"></ul>
                 </div>
             </article>
@@ -494,7 +430,7 @@
             {
                 id: 'raika-files',
                 title: 'THE RAIKA FILES: Raika–Narwal Forest & Proposed High Court Complex',
-                category: 'Investigations',
+                category: 'Forest & Judiciary',
                 location: 'Jammu, J&K',
                 readTime: '6 min read',
                 status: 'active investigation',
@@ -523,7 +459,7 @@
             {
                 id: 'tawi-riverfront',
                 title: 'Tawi Riverfront (TARANG): Funding, Engineering & Flood-Risk Questions',
-                category: 'Rivers & Forests',
+                category: 'Rivers & Floodplains',
                 location: 'Jammu, J&K',
                 readTime: '5 min read',
                 status: 'documented dossier',
@@ -534,7 +470,7 @@
                     { label: 'Key Risk', value: 'Flash Floods' }
                 ],
                 content: [
-                    'The Tawi Riverfront project seeks to transform Jammu’s central river stretch into a landscaped urban corridor inspired by similar riverfront models across India.',
+                    'The Tawi Riverfront (TARANG) project seeks to transform Jammu’s central river stretch into a landscaped urban corridor.',
                     'However, hydrologists frequently note that Himalayan and foothill rivers like the Tawi carry high sediment loads and experience sudden flash-flood surges during intense monsoon spells.',
                     'This dossier examines public engineering records, embankment design considerations, and questions around how hard channelization affects groundwater recharge and riparian biodiversity.'
                 ],
@@ -551,8 +487,8 @@
             },
             {
                 id: 'hasdeo-arand',
-                title: 'Hasdeo-Arand: Forest, Coal & Biodiversity Trade-offs',
-                category: 'Rivers & Forests',
+                title: 'Hasdeo-Arand Coalfield: Forest, Coal & Biodiversity Trade-offs',
+                category: 'Forest & Judiciary',
                 location: 'Chhattisgarh',
                 readTime: '7 min read',
                 status: 'documented dossier',
@@ -578,9 +514,61 @@
                 ]
             },
             {
+                id: 'kaziranga-esz',
+                title: 'Kaziranga Eco-Sensitive Zone: Understanding the Buffer Debate',
+                category: 'Forest & Judiciary',
+                location: 'Assam',
+                readTime: '5 min read',
+                status: 'documented dossier',
+                excerpt: 'Explaining how Eco-Sensitive Zones (ESZ) function around national parks, and why animal corridors matter during annual Brahmaputra floods.',
+                stats: [
+                    { label: 'Landscape', value: 'Floodplains' },
+                    { label: 'Policy Tool', value: 'ESZ Buffer' },
+                    { label: 'Corridor', value: 'Karbi Anglong' }
+                ],
+                content: [
+                    'During the annual monsoon floods of the Brahmaputra, wildlife inside Kaziranga National Park migrates south across National Highway 37 toward the elevated hills of Karbi Anglong.',
+                    'Eco-Sensitive Zones act as regulated "shock absorbers" around protected areas, aiming to balance local community needs with unobstructed wildlife passage.'
+                ],
+                timeline: [
+                    { date: 'Annual Cycle', text: 'Seasonal migration from flooded grasslands to southern highland corridors.' },
+                    { date: 'Policy', text: 'Supreme Court & NGT directives regulating commercial activity in buffer zones.' }
+                ],
+                sources: [
+                    'Supreme Court & NGT orders on wildlife corridors',
+                    'MoEFCC Eco-Sensitive Zone guidelines'
+                ]
+            },
+            {
+                id: 'siang-river',
+                title: 'Siang River Series: Hydrology, Hydropower & Downstream Risks',
+                category: 'Rivers & Floodplains',
+                location: 'Arunachal Pradesh',
+                readTime: '6 min read',
+                status: 'documented dossier',
+                excerpt: 'Understanding the ecological, geological, and social stakes of large-scale hydropower planning along the Siang River in the Eastern Himalayas.',
+                stats: [
+                    { label: 'Basin', value: 'Siang / Brahmaputra' },
+                    { label: 'Region', value: 'Eastern Himalayas' },
+                    { label: 'Focus', value: 'Downstream Safety' }
+                ],
+                content: [
+                    'The Siang River enters India from Tibet as the Yarlung Tsangpo and forms a vital lifeline for Arunachal Pradesh and downstream Assam.',
+                    'Large dam proposals in seismically active Himalayan gorges bring complex questions regarding sediment flow, seismic resilience, displacement, and riverine ecosystems.'
+                ],
+                timeline: [
+                    { date: 'Baseline', text: 'Ecological & seismic zone mapping across the Eastern Himalayan basin.' },
+                    { date: 'Current', text: 'Public consultations and scrutiny around large hydropower feasibility.' }
+                ],
+                sources: [
+                    'Central Water Commission (CWC) hydrological references',
+                    'Public environmental impact overview records'
+                ]
+            },
+            {
                 id: 'janipur-traffic',
-                title: 'Janipur Traffic & Infrastructure: Planning Beyond Congestion',
-                category: 'Urban & Infrastructure',
+                title: 'Janipur Traffic Issue: Planning Beyond Congestion',
+                category: 'Urban Planning',
                 location: 'Jammu, J&K',
                 readTime: '4 min read',
                 status: 'proposed — status to be confirmed',
@@ -605,35 +593,9 @@
                 ]
             },
             {
-                id: 'kaziranga-esz',
-                title: 'Kaziranga Eco-Sensitive Zone: Understanding the Buffer Debate',
-                category: 'Rivers & Forests',
-                location: 'Assam',
-                readTime: '5 min read',
-                status: 'documented dossier',
-                excerpt: 'Explaining how Eco-Sensitive Zones (ESZ) function around national parks, and why animal corridors matter during annual Brahmaputra floods.',
-                stats: [
-                    { label: 'Landscape', value: 'Floodplains' },
-                    { label: 'Policy Tool', value: 'ESZ Buffer' },
-                    { label: 'Corridor', value: 'Karbi Anglong' }
-                ],
-                content: [
-                    'During the annual monsoon floods of the Brahmaputra, wildlife inside Kaziranga National Park migrates south across National Highway 37 toward the elevated hills of Karbi Anglong.',
-                    'Eco-Sensitive Zones act as regulated "shock absorbers" around protected areas, aiming to balance local community needs with unobstructed wildlife passage.'
-                ],
-                timeline: [
-                    { date: 'Annual Cycle', text: 'Seasonal migration from flooded grasslands to southern highland corridors.' },
-                    { date: 'Policy', text: 'Supreme Court & NGT directives regulating commercial activity in buffer zones.' }
-                ],
-                sources: [
-                    'Supreme Court & NGT orders on wildlife corridors',
-                    'MoEFCC Eco-Sensitive Zone guidelines'
-                ]
-            },
-            {
                 id: 'ai-data-centres',
-                title: 'The Environmental Footprint of AI Data Centres',
-                category: 'Climate Explainers',
+                title: 'AI Data Centres: The Hidden Water & Energy Footprint',
+                category: 'Climate & Energy',
                 location: 'Global & India',
                 readTime: '5 min read',
                 status: 'explainer blog',
@@ -658,7 +620,67 @@
             }
         ];
 
+        const reelsData = [
+            {
+                title: 'Kaziranga Series',
+                tag: 'Forest & ESZ',
+                cover: './assets/kaziranga.png',
+                url: 'https://www.instagram.com/reel/DcLh_ByT1vI/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
+                isLogo: false
+            },
+            {
+                title: 'Tawi RFD Series',
+                tag: 'Rivers & Floodplains',
+                cover: './assets/tawirfd.png',
+                url: 'https://www.instagram.com/reel/Dcqcxn2zadj/?utm_source=ig_web_copy_link&gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
+                isLogo: false
+            },
+            {
+                title: 'Tawi TARANG Part 1',
+                tag: 'Riverfront Review',
+                cover: './assets/Tarang.png',
+                url: 'https://www.instagram.com/reel/DdjVa5dTwVh/?utm_source=ig_web_copy_link&lqvp=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
+                isLogo: false
+            },
+            {
+                title: 'Hasdeo Series',
+                tag: 'Forest & Coal',
+                cover: './assets/hasdeo.png',
+                url: 'https://www.instagram.com/reel/DeE1lv-zq-A/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
+                isLogo: false
+            },
+            {
+                title: 'Raika Series',
+                tag: 'Featured Dossier',
+                cover: './assets/raika.jpeg',
+                url: 'https://www.instagram.com/reel/DeuJ1zqzECS/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
+                isLogo: false
+            },
+            {
+                title: 'Siang River Series',
+                tag: 'Himalayan Rivers',
+                cover: './assets/Siang.jpeg',
+                url: 'https://www.instagram.com/reel/DfkTq08zWpd/?utm_source=ig_web_copy_link&knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
+                isLogo: false
+            },
+            {
+                title: 'AI Files',
+                tag: 'Climate & Energy',
+                cover: './assets/ai.jpeg',
+                url: 'https://www.instagram.com/reel/DgCAvlZT6z1/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
+                isLogo: false
+            },
+            {
+                title: 'About My Journey',
+                tag: 'Behind the Archive',
+                cover: './assets/logo.png',
+                url: 'https://www.instagram.com/reel/Dd_xh5pz_EV/?utm_source=ig_web_copy_link&avpt=MzRlODBiNWFlZA==',
+                isLogo: true
+            }
+        ];
+
         const grid = document.getElementById('articles-grid');
+        const reelsGrid = document.getElementById('reels-grid');
 
         function renderArticles(filter = 'All') {
             grid.innerHTML = '';
@@ -693,6 +715,44 @@
                     </div>
                 `;
                 grid.appendChild(card);
+            });
+        }
+
+        function renderReels() {
+            reelsGrid.innerHTML = '';
+            reelsData.forEach(reel => {
+                const imgClass = reel.isLogo
+                    ? 'w-full h-full object-contain p-8 bg-cream group-hover:scale-105 transition-transform duration-300'
+                    : 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300';
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl border border-forest/20 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col group';
+
+                card.innerHTML = `
+                    <a href="${reel.url}" target="_blank" rel="noopener noreferrer" class="relative aspect-[4/5] bg-forest overflow-hidden block">
+                        <img
+                            src="${reel.cover}"
+                            alt="${reel.title}"
+                            class="${imgClass}"
+                            loading="lazy"
+                            onerror="this.onerror=null; this.className='w-full h-full object-cover'; this.src='https://placehold.co/400x500/1F4A36/F7F5EE?text=${encodeURIComponent(reel.title)}';"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-forest-dark/70 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-cream/95 text-forest text-[10px] font-bold uppercase tracking-wider shadow-sm">
+                            ${reel.tag}
+                        </span>
+                        <div class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-cream/95 text-forest flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                            <svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                    </a>
+                    <div class="p-4 flex flex-col flex-grow justify-between gap-3 bg-white">
+                        <h3 class="font-display font-bold text-base text-forest leading-snug">${reel.title}</h3>
+                        <a href="${reel.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 w-full px-3 py-2 rounded-xl bg-sage-light text-forest text-xs font-bold hover:bg-forest hover:text-cream transition-colors">
+                            Watch on Instagram →
+                        </a>
+                    </div>
+                `;
+                reelsGrid.appendChild(card);
             });
         }
 
@@ -768,6 +828,7 @@
 
         // Initial render
         renderArticles('All');
+        renderReels();
     </script>
 </body>
 </html>
